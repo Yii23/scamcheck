@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'">
+<title>ScamCheck</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <h1>ScamCheck</h1>
+  <p>Paste a suspicious English text message. It is analysed in your browser and never uploaded.</p>
+  <label for="message">Message</label>
+  <textarea id="message" rows="6" maxlength="2000"></textarea>
+  <div class="row">
+    <button id="check" disabled>Check message</button>
+    <button class="alt" data-example="Congratulations! You have WON a £1000 prize. Call 09061701461 now to claim. Valid 12 hours only.">Spam example</button>
+    <button class="alt" data-example="Hey, are we still meeting at the library at 5? I can bring the notes.">Normal example</button>
+  </div>
+  <section id="result" aria-live="polite" hidden>
+    <h2 id="verdict"></h2>
+    <meter id="meter" min="0" max="1" low="0.35" high="0.65" optimum="0"></meter>
+    <p id="score"></p>
+    <div id="reasons"></div>
+    <ul id="flags"></ul>
+  </section>
+  <section>
+    <h2>How good is it?</h2>
+    <p id="metrics">Loading model...</p>
+    <p class="note">Trained on the public UCI SMS Spam Collection (mostly British and Singaporean English, collected around 2011). It can miss modern scams such as mobile money fraud and does not understand other languages. A low score does not mean a message is safe.</p>
+  </section>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>
